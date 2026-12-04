@@ -73,6 +73,7 @@ if (GetLocale() == "esES") then
   LEVELRANGE_GRIMREACHES          = "Alcances Sombríos";
   LEVELRANGE_NORTHWIND            = "Viento del Norte";
   LEVELRANGE_BALOR                = "Balor";
+  LEVELRANGE_MOONWHISPERCOAST     = "Costa Susurrolunar";
   
   -- Sub-zones
   LEVELRANGE_DARNASSUS            = "Darnassus";
@@ -137,10 +138,11 @@ if (GetLocale() == "esES") then
   -- Turtle WoW Raids
   LEVELRANGE_EMERALDSANCTUM       = "Emerald Sanctum";
   LEVELRANGE_LOWERKARAZHANHALLS   = "Lower Karazhan Halls";
+  LEVELRANGE_TIMBERMAWHOLD        = "Bastión Fauces de Madera";
   
   -- General Strings
   LEVELRANGE_LEVELS               = "Niveles %d - %d";
-  LEVELRANGE_FLEVEL               = "Nivel de pesca %d";
+  LEVELRANGE_FLEVEL               = "Pesca mínima: %d";
   
   -- Message Strings
   LEVELRANGE_LOADEDPREFIX         = "Versión de LevelRange "

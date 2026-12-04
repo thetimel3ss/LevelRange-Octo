@@ -140,7 +140,7 @@ if (GetLocale() == "zhCN") then
 
   -- General Strings
   LEVELRANGE_LEVELS                 = "等级 %d - %d";
-  LEVELRANGE_FLEVEL                 = "钓鱼等级 %d";
+  LEVELRANGE_FLEVEL                 = "最低钓鱼等级：%d";
 
   -- Message Strings
   LEVELRANGE_LOADEDPREFIX           = "等级范围版本 "

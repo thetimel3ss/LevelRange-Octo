@@ -140,7 +140,7 @@ if (GetLocale() == "deDE") then
 
   -- General Strings
   LEVELRANGE_LEVELS               = "Stufen %d - %d";
-  LEVELRANGE_FLEVEL               = "Angelniveau %d";
+  LEVELRANGE_FLEVEL               = "Angeln mindestens: %d";
 
   -- Message Strings
   LEVELRANGE_LOADEDPREFIX         = "LevelRange-Version "

@@ -28,7 +28,9 @@ Open the World Map and move your cursor over a zone to display its LevelRange in
   - Contested
 - Displays available **dungeons** and their recommended level ranges.
 - Displays available **raids**.
-- Shows minimum **Fishing skill requirements** where available.
+- Shows minimum effective **Fishing skill requirements** where available.
+  Fishing spots within a zone can have different requirements; sources are
+  documented in [Docs/FISHING_SOURCES.md](Docs/FISHING_SOURCES.md).
 - Dedicated in-game options window.
 - Individual toggles for:
   - Level ranges

@@ -146,7 +146,7 @@ LEVELRANGE_TIMBERMAWHOLD        = "Timbermaw Hold";
 
 -- General Strings
 LEVELRANGE_LEVELS               = "Levels %d - %d";
-LEVELRANGE_FLEVEL               = "Fishing Level %d";
+LEVELRANGE_FLEVEL               = "Minimum fishing: %d";
 
 -- Message Strings
 LEVELRANGE_LOADEDPREFIX         = "LevelRange version "

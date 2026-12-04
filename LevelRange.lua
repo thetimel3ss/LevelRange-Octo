@@ -47,6 +47,7 @@ DEFAULT_LEVELRANGE_SHOW         = true;
 DEFAULT_LEVELRANGE_SHOWINSTANCE = true;
 DEFAULT_LEVELRANGE_SHOWRAIDS    = true;
 DEFAULT_LEVELRANGE_SHOWPVP      = true;
+DEFAULT_LEVELRANGE_SHOWFISHING  = true;
 
 -- Realm|PlayerName
 LEVELRANGE_REALMPLAYERNAME = realmName .. "|" .. playerName
@@ -122,62 +123,56 @@ LEVELRANGE_RANGES = {
     [LEVELRANGE_MOONWHISPERCOAST]       = {50, 56, lTYPE_CONTESTED},
 };
 
--- Fishing Level Requirements
+-- Minimum effective fishing skill. Sources and zone/subzone limitations are
+-- documented in Docs/FISHING_SOURCES.md.
 LEVELRANGE_FISHING = {
-    [LEVELRANGE_ELWYNN]             = {25},
-    [LEVELRANGE_DUNMOROGH]          = {25},
-    [LEVELRANGE_TIRISFAL]           = {25},
-    [LEVELRANGE_LOCHMODAN]          = {75},
-    [LEVELRANGE_SILVERPINE]         = {75},
-    [LEVELRANGE_WESTFALL]           = {75},
-    [LEVELRANGE_REDRIDGE]           = {150},
-    [LEVELRANGE_DUSKWOOD]           = {150},
-    [LEVELRANGE_HILLSBRAD]          = {150},
-    [LEVELRANGE_WETLANDS]           = {150},
-    [LEVELRANGE_ALTERAC]            = {225},
-    [LEVELRANGE_ARATHI]             = {225},
-    [LEVELRANGE_STRANGLETHORN]      = {225},
-    [LEVELRANGE_BADLANDS]           = {35},
-    [LEVELRANGE_SORROWS]            = {225},
-    [LEVELRANGE_HINTERLANDS]        = {300},
-    -- [LEVELRANGE_SEARINGGORGE]       = {0},
-    -- [LEVELRANGE_BLASTEDLANDS]       = {0},
-    -- [LEVELRANGE_BURNINGSTEPPE]      = {0},
-    [LEVELRANGE_WESTERNPLAGUE]      = {300},
-    -- [LEVELRANGE_EASTERNPLAGUE]      = {0},
-    -- [LEVELRANGE_DEADWINDPASS]       = {0},
+    [LEVELRANGE_ELWYNN]             = {1},
+    [LEVELRANGE_DUNMOROGH]          = {1},
+    [LEVELRANGE_TIRISFAL]           = {1},
+    [LEVELRANGE_LOCHMODAN]          = {1},
+    [LEVELRANGE_SILVERPINE]         = {1},
+    [LEVELRANGE_WESTFALL]           = {1},
+    [LEVELRANGE_REDRIDGE]           = {55},
+    [LEVELRANGE_DUSKWOOD]           = {55},
+    [LEVELRANGE_HILLSBRAD]          = {55},
+    [LEVELRANGE_WETLANDS]           = {55},
+    [LEVELRANGE_ALTERAC]            = {130},
+    [LEVELRANGE_ARATHI]             = {130},
+    [LEVELRANGE_STRANGLETHORN]      = {130},
+    [LEVELRANGE_SORROWS]            = {130},
+    [LEVELRANGE_HINTERLANDS]        = {205},
+    [LEVELRANGE_BURNINGSTEPPE]      = {330},
+    [LEVELRANGE_WESTERNPLAGUE]      = {205},
+    [LEVELRANGE_EASTERNPLAGUE]      = {330},
+    [LEVELRANGE_DEADWINDPASS]       = {330},
 
-    [LEVELRANGE_DUROTAR]            = {25},
-    [LEVELRANGE_MULGORE]            = {25},
-    [LEVELRANGE_DARKSHORE]          = {75},
-    [LEVELRANGE_BARRENS]            = {75},
-    [LEVELRANGE_STONETALON]         = {150},
-    [LEVELRANGE_ASHENVALE]          = {150},
-    [LEVELRANGE_1KNEEDLES]          = {225},
-    [LEVELRANGE_DESOLACE]           = {225},
-    [LEVELRANGE_DUSTWALLOW]         = {225},
-    [LEVELRANGE_FERALAS]            = {300},
-    [LEVELRANGE_TANARIS]            = {300},
-    [LEVELRANGE_AZSHARA]            = {300},
-    [LEVELRANGE_FELWOOD]            = {300},
-    [LEVELRANGE_UNGOROCRATER]       = {300},
-    -- [LEVELRANGE_SILITHUS]           = {0},
-    -- [LEVELRANGE_WINTERSPRING]       = {0},
+    [LEVELRANGE_DUROTAR]            = {1},
+    [LEVELRANGE_MULGORE]            = {1},
+    [LEVELRANGE_DARKSHORE]          = {1},
+    [LEVELRANGE_BARRENS]            = {1},
+    [LEVELRANGE_STONETALON]         = {55},
+    [LEVELRANGE_ASHENVALE]          = {55},
+    [LEVELRANGE_1KNEEDLES]          = {130},
+    [LEVELRANGE_DESOLACE]           = {130},
+    [LEVELRANGE_DUSTWALLOW]         = {130},
+    [LEVELRANGE_FERALAS]            = {205},
+    [LEVELRANGE_TANARIS]            = {205},
+    [LEVELRANGE_AZSHARA]            = {205},
+    [LEVELRANGE_FELWOOD]            = {205},
+    [LEVELRANGE_UNGOROCRATER]       = {205},
+    [LEVELRANGE_SILITHUS]           = {330},
+    [LEVELRANGE_WINTERSPRING]       = {330},
+    [LEVELRANGE_MOONGLADE]          = {205},
+    [LEVELRANGE_TELDRASSIL]         = {1},
 
-    [LEVELRANGE_MOONGLADE]          = {300},
-    [LEVELRANGE_TELDRASSIL]         = {25},
-
-    -- Octo WoW Zones
-    -- [LEVELRANGE_GILNEAS]            = {0},
-    -- [LEVELRANGE_GILLIJIM]           = {0},
-    -- [LEVELRANGE_LAPIDIS]            = {0},
-    -- [LEVELRANGE_TELABIM]            = {0},
-    -- [LEVELRANGE_HYJAL]              = {0},
-
-    -- added in patch 1.18 - TODO as of yet unknown, to be verified after patch release
-    -- [LEVELRANGE_GRIMREACHES]        = {0},
-    -- [LEVELRANGE_NORTHWIND]          = {0},
-    -- [LEVELRANGE_BALOR]              = {0},
+    -- Published by an OctoWoW developer, August 2026.
+    [LEVELRANGE_GILLIJIM]           = {205},
+    [LEVELRANGE_LAPIDIS]            = {205},
+    [LEVELRANGE_TELABIM]            = {330},
+    [LEVELRANGE_GRIMREACHES]        = {130},
+    [LEVELRANGE_NORTHWIND]          = {130},
+    [LEVELRANGE_BALOR]              = {130},
+    [LEVELRANGE_MOONWHISPERCOAST]   = {330},
 };
 
 -- Instances
