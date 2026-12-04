@@ -140,7 +140,7 @@ if (GetLocale() == "ptBR") then
 
   -- General Strings
   LEVELRANGE_LEVELS               = "Níveis %d - %d";
-  LEVELRANGE_FLEVEL               = "Nível de pesca %d";
+  LEVELRANGE_FLEVEL               = "Pesca mínima: %d";
 
   -- Message Strings
   LEVELRANGE_LOADEDPREFIX         = "Versão do LevelRange "
