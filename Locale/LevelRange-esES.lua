@@ -10,14 +10,14 @@ if (GetLocale() == "esES") then
   -- LevelRange
   LEVELRANGE_NAME                 = "LevelRange";
   LEVELRANGE_DESCRIPTION          = "Muestra el rango de nivel de la zona en el mapa del mundo";
-  
+
   -- Factions
   LEVELRANGE_ALLIANCE             = "Alianza";
   LEVELRANGE_HORDE                = "Horda";
   LEVELRANGE_CONTESTED            = "Zona en disputa";
   LEVELRANGE_FRIENDLY             = "Amistoso";
   LEVELRANGE_HOSTILE              = "Hostil";
-  
+
   -- Zones
   LEVELRANGE_1KNEEDLES            = "Las Mil Agujas";
   LEVELRANGE_ALTERAC              = "Montañas de Alterac";
@@ -59,7 +59,7 @@ if (GetLocale() == "esES") then
   LEVELRANGE_WESTFALL             = "Páramos del Poniente";
   LEVELRANGE_WETLANDS             = "Los Humedales";
   LEVELRANGE_WINTERSPRING         = "Cuna del Invierno";
-  
+
   -- Turtle WoW Zones
   LEVELRANGE_BLACKSTONEISLAND     = "Isla Piedra Negra";
   LEVELRANGE_GILLIJIM             = "Isla de Gillijim";
@@ -74,7 +74,7 @@ if (GetLocale() == "esES") then
   LEVELRANGE_NORTHWIND            = "Viento del Norte";
   LEVELRANGE_BALOR                = "Balor";
   LEVELRANGE_MOONWHISPERCOAST     = "Costa Susurrolunar";
-  
+
   -- Sub-zones
   LEVELRANGE_DARNASSUS            = "Darnassus";
   LEVELRANGE_IRONFORGE            = "Forjaz";
@@ -82,7 +82,7 @@ if (GetLocale() == "esES") then
   LEVELRANGE_STORMWIND            = "Ciudad de Ventormenta";
   LEVELRANGE_THUNDERBLUFF         = "Cima del Trueno";
   LEVELRANGE_UNDERCITY            = "Entrañas";
-  
+
   -- Turtle WoW Sub-zones
   LEVELRANGE_ALAHTHALAS           = "Alah'Thalas";
   LEVELRANGE_RUINSOFZULRASAZ      = "Ruins of Zul'rasaz";
@@ -91,10 +91,10 @@ if (GetLocale() == "esES") then
   LEVELRANGE_SLICKWICKOILRIG      = "Slickwick Oil Rig";
   LEVELRANGE_RUGFORDSMOUNTAINREST = "Rugford's Mountain Rest";
   LEVELRANGE_EARTHENRING          = "Earthen Ring";
-  
+
   -- Dungeons
   LEVELRANGE_INSTANCESTEXT        = "Mazmorras:";
-  
+
   LEVELRANGE_BLACKFATHOMDEEPS     = "Cavernas de Brazanegra";
   LEVELRANGE_BLACKROCKDEPTH       = "Profundidades de Roca Negra";
   LEVELRANGE_BLACKROCKSPIRE       = "Cumbre de Roca Negra";
@@ -114,7 +114,7 @@ if (GetLocale() == "esES") then
   LEVELRANGE_ULDAMAN              = "Uldaman";
   LEVELRANGE_WAILINGCAVERNS       = "Cuevas de los Lamentos";
   LEVELRANGE_ZULFARRAK            = "Zul'Farrak";
-  
+
   -- Turtle WoW Dungeons
   LEVELRANGE_COTBLACKMORASS       = "Caverns of Time: The Black Morass";
   LEVELRANGE_CRESCENTGROVE        = "The Crescent Grove";
@@ -125,29 +125,32 @@ if (GetLocale() == "esES") then
   -- added in patch 1.18
   LEVELRANGE_STORMWROUGHTRUINS    = "Stormwrought Ruins";
   LEVELRANGE_DRAGONMAWRETREAT     = "Dragonmaw Retreat";
-  
+
   -- Raids
   LEVELRANGE_RAIDSTEXT            = "Bandas:";
-  
+
   LEVELRANGE_NAXXRAMAS            = "Naxxramas";
   LEVELRANGE_ONYXIASLAIR          = "Guarida de Onyxia";
   LEVELRANGE_RUINSAHNQIRAJ        = "Ruinas de Ahn'Qiraj";
   LEVELRANGE_TEMPLEAHNQIRAJ       = "Templo de Ahn'Qiraj";
   LEVELRANGE_ZULGURUB             = "Zul'Gurub";
-  
+
   -- Turtle WoW Raids
   LEVELRANGE_EMERALDSANCTUM       = "Emerald Sanctum";
   LEVELRANGE_LOWERKARAZHANHALLS   = "Lower Karazhan Halls";
+  LEVELRANGE_TOWEROFKARAZHAN      = "Torre de Karazhan";
+  LEVELRANGE_BLACKWINGLAIR        = "Guarida Alanegra";
   LEVELRANGE_TIMBERMAWHOLD        = "Bastión Fauces de Madera";
-  
+
   -- General Strings
   LEVELRANGE_LEVELS               = "Niveles %d - %d";
   LEVELRANGE_FLEVEL               = "Pesca mínima: %d";
-  
+  LEVELRANGE_SURVIVAL_MINIMUM     = "Supervivencia mínima: %d";
+
   -- Message Strings
   LEVELRANGE_LOADEDPREFIX         = "Versión de LevelRange "
   LEVELRANGE_LOADEDSUFFIX         = " cargada."
-  
+
   -- Instances List
   LEVELRANGE_INSTANCES1           = LEVELRANGE_DEADMINES        .. " (17, 26)"
   LEVELRANGE_INSTANCES2           = LEVELRANGE_WAILINGCAVERNS   .. " (17, 24)"
@@ -168,7 +171,7 @@ if (GetLocale() == "esES") then
   LEVELRANGE_INSTANCES17          = LEVELRANGE_RAGEFIRECHASM    .. " (13, 18)"
   LEVELRANGE_INSTANCES18          = LEVELRANGE_STOCKADES        .. " (24, 32)"
   LEVELRANGE_INSTANCES19          = LEVELRANGE_ZULFARRAK        .. " (44, 54)"
-  
+
   -- Help Strings
   LEVELRANGE_HELP0                = "Usa los siguientes comandos para cambiar las opciones de LevelRange."
   LEVELRANGE_HELP1                = "/lr >> Abre el panel de opciones de LevelRange."
@@ -177,20 +180,21 @@ if (GetLocale() == "esES") then
   LEVELRANGE_HELP4                = "/lr pvp >> Alterna la visualización de diplomacia PvP en el tooltip."
   LEVELRANGE_HELP5                = "/lr fishing >> Alterna la visualización del requisito mínimo de pesca en el tooltip."
   LEVELRANGE_HELP6                = "Comando largo: /levelrange también puede usarse en lugar de /lr."
-  
+  LEVELRANGE_HELP7                = "/lr survival >> Alterna la visualización del requisito mínimo de Supervivencia en el tooltip."
+
   -- Toggle Message Strings
   LEVELRANGE_ON                   = "ACTIVADO"
   LEVELRANGE_OFF                  = "DESACTIVADO"
-  
+
   LEVELRANGE_ENABLED              = "Habilitado."
   LEVELRANGE_DISABLED             = "Deshabilitado."
-  
+
   LEVELRANGE_TOGGLESHOW           = "Tooltip de LevelRange"
   LEVELRANGE_TOGGLEINSTANCES      = "Mostrar mazmorras de LevelRange"
   LEVELRANGE_TOGGLERAIDS          = "Mostrar bandas de LevelRange"
   LEVELRANGE_TOGGLEPVP            = "Mostrar diplomacia PvP de LevelRange"
   LEVELRANGE_TOGGLEFISHING        = "Mostrar requisito mínimo de pesca"
-  
+
   -- Options Frame Strings
   LEVELRANGE_OPTIONS_TITLE        = "Opciones de LevelRange"
   LEVELRANGE_OPTIONS_CLOSE        = "Cerrar"
@@ -200,7 +204,7 @@ if (GetLocale() == "esES") then
       label                       = "Habilitado LevelRange",
       option                      = "showLevelRange",
       tooltip                     = "Mostrar/ocultar LevelRange en tooltip",
-      children                    = {2, 3, 4, 5},
+      children                    = {2, 3, 4, 5, 6},
   };
   LEVELRANGE_OPTIONS[2]           = {   -- Option 2
       label                       = "Mostrar mazmorras",
@@ -218,15 +222,21 @@ if (GetLocale() == "esES") then
       tooltip                     = "Mostar/ocultar diplomacia PvP en tooltip",
   };
   LEVELRANGE_OPTIONS[5]           = {   -- Option 5
-      label                       = "Mostrar nivel de pesca requerido",
+      label                       = "Mostrar requisito mínimo de pesca",
       option                      = "showFishing",
-      tooltip                     = "Mostrar/ocultar nivel pesca requerido en tooltip",
+      tooltip                     = "Mostrar u ocultar el nivel mínimo de pesca en el mapa",
   };
-  
+  LEVELRANGE_OPTIONS[6]           = {   -- Option 6
+      label                       = "Mostrar requisito mínimo de Supervivencia",
+      option                      = "showSurvival",
+      tooltip                     = "Mostrar u ocultar la habilidad mínima de Supervivencia para talar árboles",
+  };
+
   LEVELRANGE_DEFAULT_OPTS         = {
       ["showLevelRange"]          = true,
       ["showInstances"]           = true,
       ["showPvP"]                 = true,
       ["showFishing"]             = true,
+      ["showSurvival"]             = true,
   };
 end

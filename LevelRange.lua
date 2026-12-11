@@ -14,28 +14,8 @@
 -- Global Variables
 --------------------------------------------------------------------------------------------------
 
--- Name
-LEVELRANGE_NAME     = "LevelRange"
-
 -- Version Number
-LEVELRANGE_VERSION  = "2.3.1";
-
--- Details
-Details = {
-    name            = LEVELRANGE_NAME,
-    version         = LEVELRANGE_VERSION,
-    releaseDate     = "Feb 19, 2024",
-    author          = "Bull3t, Tenyar97, rado-boy, blehz.",
-    email           = "",
-    website         = "https://github.com/Tenyar97/LevelRange-Octo",
-    category        = MYADDONS_CATEGORY_MAP,
-    optionsframe    = "LevelRangeOptionsFrame"
-};
-
--- Help
-Help = {
-    [1] = LEVELRANGE_HELP0 .. "\n" .. LEVELRANGE_HELP1 .. "\n" .. LEVELRANGE_HELP2 .. "\n" .. LEVELRANGE_HELP3 .. "\n" .. LEVELRANGE_HELP4 .. "\n" .. LEVELRANGE_HELP5 .. "\n" .. LEVELRANGE_HELP6,
-};
+LEVELRANGE_VERSION  = "2.4.0";
 
 -- Player Info
 playerName = UnitName("player");
@@ -48,6 +28,7 @@ DEFAULT_LEVELRANGE_SHOWINSTANCE = true;
 DEFAULT_LEVELRANGE_SHOWRAIDS    = true;
 DEFAULT_LEVELRANGE_SHOWPVP      = true;
 DEFAULT_LEVELRANGE_SHOWFISHING  = true;
+DEFAULT_LEVELRANGE_SHOWSURVIVAL = true;
 
 -- Realm|PlayerName
 LEVELRANGE_REALMPLAYERNAME = realmName .. "|" .. playerName
@@ -123,8 +104,8 @@ LEVELRANGE_RANGES = {
     [LEVELRANGE_MOONWHISPERCOAST]       = {50, 56, lTYPE_CONTESTED},
 };
 
--- Minimum effective fishing skill. Sources and zone/subzone limitations are
--- documented in Docs/FISHING_SOURCES.md.
+-- Minimum effective fishing skill. Sources and zone limitations:
+-- https://octowow.st/git/EduanGaming/LevelRange-Octo/src/commit/98c2b087c46efc363f357f191f5695b4daf7b20c/Docs/FISHING_SOURCES.md
 LEVELRANGE_FISHING = {
     [LEVELRANGE_ELWYNN]             = {1},
     [LEVELRANGE_DUNMOROGH]          = {1},
@@ -175,6 +156,64 @@ LEVELRANGE_FISHING = {
     [LEVELRANGE_MOONWHISPERCOAST]   = {330},
 };
 
+-- Lowest Survival skill among the tree types recorded in each zone.
+-- Wood and Seeds Gather data: https://octowow.st/git/stealthzi/WoodAndSeedsGather
+local woodcuttingRequirements = {
+    [LEVELRANGE_ELWYNN]                 = 5,
+    [LEVELRANGE_DUNMOROGH]              = 5,
+    [LEVELRANGE_TIRISFAL]               = 5,
+    [LEVELRANGE_LOCHMODAN]              = 5,
+    [LEVELRANGE_SILVERPINE]             = 5,
+    [LEVELRANGE_WESTFALL]               = 5,
+    [LEVELRANGE_REDRIDGE]               = 5,
+    [LEVELRANGE_DUSKWOOD]               = 5,
+    [LEVELRANGE_HILLSBRAD]              = 125,
+    [LEVELRANGE_WETLANDS]               = 5,
+    [LEVELRANGE_ALTERAC]                = 5,
+    [LEVELRANGE_ARATHI]                 = 125,
+    [LEVELRANGE_STRANGLETHORN]          = 175,
+    [LEVELRANGE_BADLANDS]               = 175,
+    [LEVELRANGE_SORROWS]                = 175,
+    [LEVELRANGE_HINTERLANDS]            = 175,
+    [LEVELRANGE_SEARINGGORGE]           = 5,
+    [LEVELRANGE_BLASTEDLANDS]           = 250,
+    [LEVELRANGE_BURNINGSTEPPE]          = 250,
+    [LEVELRANGE_WESTERNPLAGUE]          = 5,
+    [LEVELRANGE_EASTERNPLAGUE]          = 250,
+    [LEVELRANGE_DEADWINDPASS]           = 250,
+    [LEVELRANGE_DUROTAR]                = 5,
+    [LEVELRANGE_MULGORE]                = 5,
+    [LEVELRANGE_DARKSHORE]              = 5,
+    [LEVELRANGE_BARRENS]                = 5,
+    [LEVELRANGE_STONETALON]             = 125,
+    [LEVELRANGE_ASHENVALE]              = 125,
+    [LEVELRANGE_1KNEEDLES]              = 125,
+    [LEVELRANGE_DESOLACE]               = 125,
+    [LEVELRANGE_DUSTWALLOW]             = 175,
+    [LEVELRANGE_FERALAS]                = 125,
+    [LEVELRANGE_TANARIS]                = 225,
+    [LEVELRANGE_AZSHARA]                = 250,
+    [LEVELRANGE_FELWOOD]                = 250,
+    [LEVELRANGE_UNGOROCRATER]           = 225,
+    [LEVELRANGE_SILITHUS]               = 250,
+    [LEVELRANGE_WINTERSPRING]           = 250,
+    [LEVELRANGE_TELDRASSIL]             = 5,
+    [LEVELRANGE_THALASSIANHIGHLANDS]    = 5,
+    [LEVELRANGE_BLACKSTONEISLAND]       = 5,
+    [LEVELRANGE_GILNEAS]                = 175,
+    [LEVELRANGE_GILLIJIM]               = 225,
+    [LEVELRANGE_LAPIDIS]                = 225,
+    [LEVELRANGE_TELABIM]                = 225,
+    [LEVELRANGE_GRIMREACHES]            = 175,
+    [LEVELRANGE_NORTHWIND]              = 125,
+    [LEVELRANGE_BALOR]                  = 125,
+    [LEVELRANGE_MOONWHISPERCOAST]       = 270,
+
+    -- Hyjal is listed in the OctoWoW Survival Guide.
+    -- https://octowow.st/forum/viewtopic.php?t=1686
+    [LEVELRANGE_HYJAL]                  = 250,
+};
+
 -- Instances
 LEVELRANGE_INSTANCES = {
     [LEVELRANGE_WESTFALL]           = {LEVELRANGE_DEADMINES, " (17-26)"},
@@ -215,9 +254,11 @@ LEVELRANGE_RAIDS = {
 
     -- Octo WoW Raids
     [LEVELRANGE_HYJAL]              = {LEVELRANGE_EMERALDSANCTUM, " (60+)"},
-    [LEVELRANGE_DEADWINDPASS]       = {LEVELRANGE_LOWERKARAZHANHALLS, " (60+)"},
+    [LEVELRANGE_DEADWINDPASS]       = {LEVELRANGE_LOWERKARAZHANHALLS, " (60+)", LEVELRANGE_TOWEROFKARAZHAN, " (60+)"},
+    [LEVELRANGE_BURNINGSTEPPE]     = {LEVELRANGE_BLACKWINGLAIR, " (60+)"},
     -- added in patch 1.18.1
-    [LEVELRANGE_MOONWHISPERCOAST]            = {LEVELRANGE_TIMBERMAWHOLD, " (60+)"},
+    [LEVELRANGE_AZSHARA]            = {LEVELRANGE_TIMBERMAWHOLD, " (60+)"},
+    [LEVELRANGE_MOONWHISPERCOAST]    = {LEVELRANGE_TIMBERMAWHOLD, " (60+)"},
 };
 
 -- Sub-zones
@@ -324,6 +365,11 @@ local function lUpdateTooltip(zoneName)
         if flevel then
             LevelRangeTooltip:AddLine(flevel, levelscol.r, levelscol.g, levelscol.b);
         end
+    end
+
+    local survival = woodcuttingRequirements[zoneName];
+    if survival and LevelRangeSettings[LEVELRANGE_REALMPLAYERNAME].showSurvival then
+        LevelRangeTooltip:AddLine(string.format(LEVELRANGE_SURVIVAL_MINIMUM, survival), levelscol.r, levelscol.g, levelscol.b);
     end
 
     -- Show diplomacy if known and if wanted
@@ -442,6 +488,17 @@ function LevelRange_GetCmd(msg)
     end
 end
 
+local function setSurvivalShown(shown)
+    LevelRangeSettings[LEVELRANGE_REALMPLAYERNAME].showSurvival = shown;
+    LevelRange.Opts.showSurvival = shown;
+    getglobal("LevelRangeOptionsFrameOpt6"):SetChecked(shown);
+    lLR_CurrentArea = nil;
+
+    local status = shown and LEVELRANGE_ON or LEVELRANGE_OFF;
+    local color = shown and LEVELRANGE_COLORS.ON or LEVELRANGE_COLORS.OFF;
+    printOPTION(LEVELRANGE_OPTIONS[6].label, status, color.r, color.g, color.b);
+end
+
 -- Handler
 function LevelRange_SlashHandler(msg)
     local Cmd, SubCmd = LevelRange_GetCmd(msg); -- call to above function
@@ -462,6 +519,9 @@ function LevelRange_SlashHandler(msg)
     -- Toggle fishing level requirement on tooltip
     elseif (Cmd == "fishing") then
         toggleFishing();
+
+    elseif (Cmd == "survival") then
+        setSurvivalShown(not LevelRangeSettings[LEVELRANGE_REALMPLAYERNAME].showSurvival);
 
     elseif (Cmd == "") then
         if (LevelRangeOptionsFrame:IsVisible()) then
@@ -487,6 +547,7 @@ function showHelp()
     printHELPMSG(LEVELRANGE_HELP3);
     printHELPMSG(LEVELRANGE_HELP4);
     printHELPMSG(LEVELRANGE_HELP5);
+    printHELPMSG(LEVELRANGE_HELP7);
 end
 
 
@@ -579,9 +640,7 @@ end
 -- Options Frame
 --------------------------------------------------------------------------------------------------
 
--- Remplacement local pour ne plus dépendre de l'addon externe "myAddOns"
--- (OptionsFrame_EnableCheckBox / OptionsFrame_DisableCheckBox n'existent que si myAddOns est installé)
-local function LR_EnableCheckBox(button, alpha, checked)
+local function LR_EnableCheckBox(button, checked)
     button:Enable();
     button:SetChecked(checked);
     local label = getglobal(button:GetName() .. "Text");
@@ -602,11 +661,12 @@ function LevelRangeOptionsFrame_OnShow()
 
     -- Set up options from localised data
     local base = "LevelRangeOptionsFrame"
+    loadSettings();
     for optid, option in pairs(LEVELRANGE_OPTIONS) do
         local name = base .. "Opt" .. optid;
         local button = getglobal(name);
         local label = getglobal(name .. "Text");
-        LR_EnableCheckBox(button, 1, LevelRange.Opts[option.option]);
+        LR_EnableCheckBox(button, LevelRange.Opts[option.option]);
 
         -- Simple stuff
         label:SetText(option.label);
@@ -615,13 +675,13 @@ function LevelRangeOptionsFrame_OnShow()
         button.children = option.children or {};
     end
 
-    for optid, option in pairs(LEVELRANGE_OPTIONS) do
+    for _, option in pairs(LEVELRANGE_OPTIONS) do
         -- Enable/disable any children
-        for _, child in option.children or {} do
+        for _, child in ipairs(option.children or {}) do
             local other = getglobal(base .. "Opt" .. child);
             if other then
                 if LevelRange.Opts[option.option] then
-                    LR_EnableCheckBox(other, 1,
+                    LR_EnableCheckBox(other,
                         LevelRange.Opts[LEVELRANGE_OPTIONS[child].option]);
                 else
                     LR_DisableCheckBox(other);
@@ -629,7 +689,6 @@ function LevelRangeOptionsFrame_OnShow()
             end
         end
     end
-    loadSettings();
 end
 
 -- OnHide of options frame
@@ -639,6 +698,7 @@ end
 
 -- OnClick of options button
 function LevelRangeOptionsCheckButton_OnClick()
+    local checked = this:GetChecked() and true or false;
 
     if (this.option == "showLevelRange") then
         toggleLevelRange(this);
@@ -650,20 +710,19 @@ function LevelRangeOptionsCheckButton_OnClick()
         togglePvP();
     elseif (this.option == "showFishing") then
         toggleFishing();
+    elseif (this.option == "showSurvival") then
+        setSurvivalShown(checked);
     end
 
-    if (this:GetChecked()) then
-        LevelRange.Opts[this.option] = true;
-    else
-        LevelRange.Opts[this.option] = false;
-    end
+    LevelRange.Opts[this.option] = checked;
+    lLR_CurrentArea = nil;
 
     local base = "LevelRangeOptionsFrame";
-    for _, child in this.children do
+    for _, child in ipairs(this.children) do
         local other = getglobal(base .. "Opt" .. child);
         if other then
             if LevelRange.Opts[this.option] then
-                LR_EnableCheckBox(other, 1,
+                LR_EnableCheckBox(other,
                     LevelRange.Opts[LEVELRANGE_OPTIONS[child].option]);
             else
                 LR_DisableCheckBox(other);
@@ -674,71 +733,15 @@ end
 
 -- Load Settings
 function loadSettings()
-   if (LevelRangeSettings[LEVELRANGE_REALMPLAYERNAME].showLevelRange == true) then
-        local optionButton = getglobal("LevelRangeOptionsFrame" .. "Opt1");
-
-        optionButton:SetChecked(true);
-        LevelRange.Opts["showLevelRange"] = true;
-
-    elseif (LevelRangeSettings[LEVELRANGE_REALMPLAYERNAME].showLevelRange == false) then
-        local optionButton = getglobal("LevelRangeOptionsFrame" .. "Opt1");
-
-        optionButton:SetChecked(false);
-        LevelRange.Opts["showLevelRange"] = false;
+    local settings = LevelRangeSettings[LEVELRANGE_REALMPLAYERNAME];
+    for optid, option in pairs(LEVELRANGE_OPTIONS) do
+        local checked = settings[option.option];
+        if checked ~= nil then
+            local button = getglobal("LevelRangeOptionsFrameOpt" .. optid);
+            button:SetChecked(checked);
+            LevelRange.Opts[option.option] = checked;
+        end
     end
-
-    if (LevelRangeSettings[LEVELRANGE_REALMPLAYERNAME].showInstances == true) then
-        local optionButton = getglobal("LevelRangeOptionsFrame" .. "Opt2");
-
-        optionButton:SetChecked(true);
-        LevelRange.Opts["showInstances"] = true;
-
-    elseif (LevelRangeSettings[LEVELRANGE_REALMPLAYERNAME].showInstances == false) then
-        local optionButton = getglobal("LevelRangeOptionsFrame" .. "Opt2");
-
-        optionButton:SetChecked(false);
-        LevelRange.Opts["showInstances"] = false;
-    end
-
-    if (LevelRangeSettings[LEVELRANGE_REALMPLAYERNAME].showRaids == true) then
-        local optionButton = getglobal("LevelRangeOptionsFrame" .. "Opt3");
-
-        optionButton:SetChecked(true);
-        LevelRange.Opts["showRaids"] = true;
-
-    elseif (LevelRangeSettings[LEVELRANGE_REALMPLAYERNAME].showRaids == false) then
-        local optionButton = getglobal("LevelRangeOptionsFrame" .. "Opt3");
-
-        optionButton:SetChecked(false);
-        LevelRange.Opts["showRaids"] = false;
-    end
-
-    if (LevelRangeSettings[LEVELRANGE_REALMPLAYERNAME].showPvP == true) then
-        local optionButton = getglobal("LevelRangeOptionsFrame" .. "Opt4");
-
-        optionButton:SetChecked(true);
-        LevelRange.Opts["showPvP"] = true;
-
-    elseif (LevelRangeSettings[LEVELRANGE_REALMPLAYERNAME].showPvP == false) then
-        local optionButton = getglobal("LevelRangeOptionsFrame" .. "Opt4");
-
-        optionButton:SetChecked(false);
-        LevelRange.Opts["showPvP"] = false;
-    end
-
-    if (LevelRangeSettings[LEVELRANGE_REALMPLAYERNAME].showFishing == true) then
-        local optionButton = getglobal("LevelRangeOptionsFrame" .. "Opt5");
-
-        optionButton:SetChecked(true);
-        LevelRange.Opts["showFishing"] = true;
-
-    elseif (LevelRangeSettings[LEVELRANGE_REALMPLAYERNAME].showFishing == false) then
-        local optionButton = getglobal("LevelRangeOptionsFrame" .. "Opt5");
-
-        optionButton:SetChecked(false);
-        LevelRange.Opts["showFishing"] = false;
-    end
-
 end
 
 
@@ -804,15 +807,14 @@ function LevelRange_Initialize()
         LevelRangeSettings[LEVELRANGE_REALMPLAYERNAME].showFishing = DEFAULT_LEVELRANGE_SHOWFISHING;
     end
 
+    if (LevelRangeSettings[LEVELRANGE_REALMPLAYERNAME].showSurvival == nil) then
+        LevelRangeSettings[LEVELRANGE_REALMPLAYERNAME].showSurvival = DEFAULT_LEVELRANGE_SHOWSURVIVAL;
+    end
+
 end
 
 function LevelRange_OnEvent(event)
     if (event == "VARIABLES_LOADED") then
         LevelRange_Initialize();
-
-        -- Register LevelRange with myAddons
-        if (myAddOnsFrame_Register) then
-            myAddOnsFrame_Register(Details, Help);
-        end
     end
 end

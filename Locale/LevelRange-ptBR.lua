@@ -137,10 +137,13 @@ if (GetLocale() == "ptBR") then
   -- Turtle WoW Raids
   LEVELRANGE_EMERALDSANCTUM       = "Emerald Sanctum";
   LEVELRANGE_LOWERKARAZHANHALLS   = "Lower Karazhan Halls";
+  LEVELRANGE_TOWEROFKARAZHAN      = "Torre de Karazhan";
+  LEVELRANGE_BLACKWINGLAIR        = "Covil Asa Negra";
 
   -- General Strings
   LEVELRANGE_LEVELS               = "Níveis %d - %d";
   LEVELRANGE_FLEVEL               = "Pesca mínima: %d";
+  LEVELRANGE_SURVIVAL_MINIMUM     = "Survival mínimo: %d";
 
   -- Message Strings
   LEVELRANGE_LOADEDPREFIX         = "Versão do LevelRange "
@@ -175,6 +178,7 @@ if (GetLocale() == "ptBR") then
   LEVELRANGE_HELP4                = "/lr pvp >> Alterna a exibição da diplomacia JxJ no tooltip."
   LEVELRANGE_HELP5                = "/lr fishing >> Alterna a exibição do requisito mínimo de pesca no tooltip."
   LEVELRANGE_HELP6                = "Comando longo: /levelrange também pode ser usado no lugar de /lr."
+  LEVELRANGE_HELP7                = "/lr survival >> Alterna a exibição do requisito mínimo de Survival no tooltip."
 
   -- Toggle Message Strings
   LEVELRANGE_ON                   = "ATIVADO"
@@ -198,7 +202,7 @@ if (GetLocale() == "ptBR") then
       label                       = "LevelRange habilitado",
       option                      = "showLevelRange",
       tooltip                     = "Mostrar/ocultar LevelRange na tooltip",
-      children                    = {2, 3, 4, 5},
+      children                    = {2, 3, 4, 5, 6},
   };
   LEVELRANGE_OPTIONS[2]           = {   -- Option 2
       label                       = "Mostrar masmorras",
@@ -216,9 +220,14 @@ if (GetLocale() == "ptBR") then
       tooltip                     = "Mostrar/ocultar diplomacia JxJ na dica de tela",
   };
   LEVELRANGE_OPTIONS[5]           = {   -- Option 5
-      label                       = "Mostrar nível de pesca necessário",
+      label                       = "Mostrar requisito mínimo de pesca",
       option                      = "showFishing",
-      tooltip                     = "Mostrar/ocultar nível de pesca necessário na dica de tela",
+      tooltip                     = "Mostrar/ocultar a habilidade mínima de pesca no tooltip",
+  };
+  LEVELRANGE_OPTIONS[6]           = {   -- Option 6
+      label                       = "Mostrar requisito mínimo de Survival",
+      option                      = "showSurvival",
+      tooltip                     = "Mostrar/ocultar a habilidade mínima de Survival para cortar árvores",
   };
 
   LEVELRANGE_DEFAULT_OPTS         = {
@@ -226,5 +235,6 @@ if (GetLocale() == "ptBR") then
       ["showInstances"]           = true,
       ["showPvP"]                 = true,
       ["showFishing"]             = true,
+      ["showSurvival"]             = true,
   };
 end

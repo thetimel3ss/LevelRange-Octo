@@ -2,7 +2,7 @@
 
 A lightweight World Map enhancement for **World of Warcraft 1.12**, adapted and maintained for **OctoWoW**.
 
-LevelRange adds useful leveling information directly to the World Map, including **zone level ranges, faction status, dungeons, raids and fishing skill requirements**.
+LevelRange shows **zone level ranges, faction status, dungeons, raids, and minimum Fishing and Survival skill** on the World Map.
 
 > This fork includes support for OctoWoW zones, dungeons and raids while preserving the original LevelRange experience.
 
@@ -29,8 +29,10 @@ Open the World Map and move your cursor over a zone to display its LevelRange in
 - Displays available **dungeons** and their recommended level ranges.
 - Displays available **raids**.
 - Shows minimum effective **Fishing skill requirements** where available.
-  Fishing spots within a zone can have different requirements; sources are
-  documented in [Docs/FISHING_SOURCES.md](Docs/FISHING_SOURCES.md).
+  Fishing spots within a zone can have different requirements.
+- Shows the minimum **Survival skill for woodcutting**. Where a
+  zone has several tree types, the tooltip shows the lowest skill needed to
+  cut at least one type.
 - Dedicated in-game options window.
 - Individual toggles for:
   - Level ranges
@@ -38,6 +40,7 @@ Open the World Map and move your cursor over a zone to display its LevelRange in
   - Raids
   - PvP diplomacy
   - Fishing requirements
+  - Survival requirements
 - Support for original Vanilla zones and instances.
 - Additional OctoWoW zones, dungeons and raids.
 - FlightMap-compatible tooltip positioning.
@@ -74,6 +77,7 @@ It also includes custom OctoWoW dungeons and raids such as:
 - Frostmane Hollow
 - Emerald Sanctum
 - Lower Karazhan Halls
+- Tower of Karazhan
 - Timbermaw Hold
 
 ## ⚙️ Commands
@@ -84,10 +88,8 @@ It also includes custom OctoWoW dungeons and raids such as:
 | `/levelrange` | Long version of `/lr` |
 | `/lr toggle` | Toggle the LevelRange tooltip |
 | `/lr instances` | Toggle dungeon information |
-| `/lr pvp` | Toggle PvP diplomacy information |
 | `/lr fishing` | Toggle fishing skill requirements |
-
-Additional settings, including raid display, are available through the options window.
+| `/lr survival` | Toggle the minimum Survival skill for woodcutting |
 
 ## 🌍 Localization
 
@@ -106,13 +108,20 @@ LevelRange includes localization support for:
 - Interface version `11200`
 - OctoWoW
 - FlightMap-compatible
-- No myAddOns dependency required
 
 ## 📜 Version
 
 Current version:
 
-**2.3.1**
+**2.4.0**
+
+### 2.4.0
+
+- Added minimum Survival skill for woodcutting in 50 zones, with a checkbox in `/lr` and the `/lr survival` toggle.
+- Clarified the minimum Fishing requirement label and localized the new raid names.
+- Added `Tower of Karazhan` to Deadwind Pass and `Blackwing Lair` to Burning Steppes. Timbermaw Hold now appears in both Azshara and Moonwhisper Coast.
+- Removed the optional `myAddOns` integration.
+- Includes [EduanGaming's Fishing data and Spanish Moonwhisper Coast fix](https://octowow.st/git/Dusk/LevelRange-Octo/pulls/1).
 
 ### 2.3.1
 
@@ -164,6 +173,8 @@ Additional development and maintenance by:
 - rafacc87
 - Diginfotek
 - Spartelfant
+- EduanGaming
+- Timeless
 
 OctoWoW adaptation and maintenance by **Dusk-92**.
 

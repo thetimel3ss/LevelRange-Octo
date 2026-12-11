@@ -137,10 +137,13 @@ if (GetLocale() == "frFR") then
   -- Turtle WoW Raids
   LEVELRANGE_EMERALDSANCTUM       = "Sanctum d'Émeraude";
   LEVELRANGE_LOWERKARAZHANHALLS   = "Les Salles de Karazhan Inférieures";
+  LEVELRANGE_TOWEROFKARAZHAN      = "Tour de Karazhan";
+  LEVELRANGE_BLACKWINGLAIR        = "Repaire de l'Aile noire";
 
   -- General Strings
   LEVELRANGE_LEVELS               = "Niveaux %d - %d";
   LEVELRANGE_FLEVEL               = "Pêche minimum : %d";
+  LEVELRANGE_SURVIVAL_MINIMUM     = "Survie minimum : %d";
 
   -- Message Strings
   LEVELRANGE_LOADEDPREFIX         = "Version de LevelRange "
@@ -175,6 +178,7 @@ if (GetLocale() == "frFR") then
   LEVELRANGE_HELP4                = "/lr pvp >> Activer/désactiver l'affichage de la diplomatie PvP dans l'info-bulle."
   LEVELRANGE_HELP5                = "/lr fishing >> Activer/désactiver l'affichage du niveau minimum de pêche requis dans l'info-bulle."
   LEVELRANGE_HELP6                = "La commande : /levelrange peut être aussi utilisée à la place de /lr."
+  LEVELRANGE_HELP7                = "/lr survival >> Afficher ou masquer la compétence minimale de survie dans l’infobulle."
 
   -- Toggle Message Strings
   LEVELRANGE_ON                   = "ON"
@@ -198,7 +202,7 @@ if (GetLocale() == "frFR") then
       label                       = "Activer LevelRange",
       option                      = "showLevelRange",
       tooltip                     = "Montrer/cacher l'info-bulle LevelRange",
-      children                    = { 2, 3, 4, 5 },
+      children                    = { 2, 3, 4, 5, 6 },
   };
   LEVELRANGE_OPTIONS[2]           = {   -- Option 2
       label                       = "Montrer les Instances",
@@ -216,9 +220,14 @@ if (GetLocale() == "frFR") then
       tooltip                     = "Montrer/cacher la Diplomatie PvP dans l'info-bulle",
   };
   LEVELRANGE_OPTIONS[5]           = {   -- Option 5
-      label                       = "Montrer le Niveau de Pêche Requis",
+      label                       = "Afficher le minimum de Pêche requis",
       option                      = "showFishing",
-      tooltip                     = "Montrer/cacher le Niveau de Pêche Requis dans l'info-bulle",
+      tooltip                     = "Afficher ou masquer la compétence minimale de Pêche dans l’infobulle",
+  };
+  LEVELRANGE_OPTIONS[6]           = {   -- Option 6
+      label                       = "Afficher le minimum de Survie requis",
+      option                      = "showSurvival",
+      tooltip                     = "Afficher ou masquer la compétence minimale de Survie pour abattre des arbres",
   };
 
   LEVELRANGE_DEFAULT_OPTS         = {
@@ -226,5 +235,6 @@ if (GetLocale() == "frFR") then
       ["showInstances"]           = true,
       ["showPvP"]                 = true,
       ["showFishing"]             = true,
+      ["showSurvival"]             = true,
   };
 end

@@ -141,12 +141,15 @@ LEVELRANGE_ZULGURUB             = "Zul'Gurub";
 -- Octo WoW Raids
 LEVELRANGE_EMERALDSANCTUM       = "Emerald Sanctum";
 LEVELRANGE_LOWERKARAZHANHALLS   = "Lower Karazhan Halls";
+LEVELRANGE_TOWEROFKARAZHAN      = "Tower of Karazhan";
+LEVELRANGE_BLACKWINGLAIR       = "Blackwing Lair";
 -- added in patch 1.18.1
 LEVELRANGE_TIMBERMAWHOLD        = "Timbermaw Hold";
 
 -- General Strings
 LEVELRANGE_LEVELS               = "Levels %d - %d";
-LEVELRANGE_FLEVEL               = "Minimum fishing: %d";
+LEVELRANGE_FLEVEL               = "Minimum Fishing: %d";
+LEVELRANGE_SURVIVAL_MINIMUM     = "Minimum Survival: %d";
 
 -- Message Strings
 LEVELRANGE_LOADEDPREFIX         = "LevelRange version "
@@ -179,8 +182,9 @@ LEVELRANGE_HELP1                = "/lr >> Open LevelRange options frame."
 LEVELRANGE_HELP2                = "/lr toggle >> Toggle showing of the LevelRange tooltip."
 LEVELRANGE_HELP3                = "/lr instances >> Toggle showing of instances on the tooltip."
 LEVELRANGE_HELP4                = "/lr pvp >> Toggle showing of PvP diplomacy on the tooltip."
-LEVELRANGE_HELP5                = "/lr fishing >> Toggle display of minimum fishing level requirement on tooltip."
+LEVELRANGE_HELP5                = "/lr fishing >> Toggle the minimum Fishing requirement on the tooltip."
 LEVELRANGE_HELP6                = "Long Command: /levelrange can also be used inplace of /lr."
+LEVELRANGE_HELP7                = "/lr survival >> Toggle the minimum Survival requirement on the tooltip."
 
 -- Toggle Message Strings
 LEVELRANGE_ON                   = "ON"
@@ -193,7 +197,7 @@ LEVELRANGE_TOGGLESHOW           = "LevelRange Tooltip"
 LEVELRANGE_TOGGLEINSTANCES      = "Display LevelRange Instances"
 LEVELRANGE_TOGGLERAIDS          = "Display LevelRange Raids"
 LEVELRANGE_TOGGLEPVP            = "Display LevelRange PvP Diplomacy"
-LEVELRANGE_TOGGLEFISHING        = "Display Minimum fishing level requirement"
+LEVELRANGE_TOGGLEFISHING        = "Display Minimum Fishing Requirement"
 
 -- Options Frame Strings
 LEVELRANGE_OPTIONS_TITLE        = "LevelRange Options"
@@ -204,7 +208,7 @@ LEVELRANGE_OPTIONS[1]           = {   -- Option 1
     label                       = "Enable LevelRange",
     option                      = "showLevelRange",
     tooltip                     = "Show/hide LevelRange tooltip",
-    children                    = {2, 3, 4, 5},
+    children                    = {2, 3, 4, 5, 6},
 };
 LEVELRANGE_OPTIONS[2]           = {   -- Option 2
     label                       = "Show Instances",
@@ -222,9 +226,14 @@ LEVELRANGE_OPTIONS[4]           = {   -- Option 4
     tooltip                     = "Show/hide PvP Diplomacy on tooltip",
 };
 LEVELRANGE_OPTIONS[5]           = {   -- Option 5
-    label                       = "Show Fishing level requirement",
+    label                       = "Show Minimum Fishing Requirement",
     option                      = "showFishing",
-    tooltip                     = "Show/hide Fishing level requirement on tooltip",
+    tooltip                     = "Show/hide the minimum Fishing skill on the tooltip",
+};
+LEVELRANGE_OPTIONS[6]           = {   -- Option 6
+    label                       = "Show Minimum Survival Requirement",
+    option                      = "showSurvival",
+    tooltip                     = "Show/hide the minimum Survival skill for cutting trees",
 };
 
 LEVELRANGE_DEFAULT_OPTS         = {
@@ -232,4 +241,5 @@ LEVELRANGE_DEFAULT_OPTS         = {
     ["showInstances"]           = true,
     ["showPvP"]                 = true,
     ["showFishing"]             = true,
+    ["showSurvival"]             = true,
 };

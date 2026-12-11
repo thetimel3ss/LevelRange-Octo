@@ -10,14 +10,14 @@ if (GetLocale() == "deDE") then
   -- LevelRange
   LEVELRANGE_NAME                 = "LevelRange";
   LEVELRANGE_DESCRIPTION          = "Zeigt den Levelbereich der Zone auf der Weltkarte an";
-  
+
   -- Factions
   LEVELRANGE_ALLIANCE             = "Allianz";
   LEVELRANGE_HORDE                = "Horde";
   LEVELRANGE_CONTESTED            = "Umstrittenes Gebiet";
   LEVELRANGE_FRIENDLY             = "Freundlich";
   LEVELRANGE_HOSTILE              = "Feindselig";
-  
+
   -- Zones
   LEVELRANGE_1KNEEDLES            = "Tausend Nadeln";
   LEVELRANGE_ALTERAC              = "Alteracgebirge";
@@ -59,7 +59,7 @@ if (GetLocale() == "deDE") then
   LEVELRANGE_WESTFALL             = "Westfall";
   LEVELRANGE_WETLANDS             = "Sumpfland";
   LEVELRANGE_WINTERSPRING         = "Winterquell";
-  
+
   -- Turtle WoW Zones
   LEVELRANGE_BLACKSTONEISLAND     = "Schwarzstein Insel";
   LEVELRANGE_GILLIJIM             = "Gillijims Insel";
@@ -73,7 +73,7 @@ if (GetLocale() == "deDE") then
   LEVELRANGE_GRIMREACHES          = "Düstere Weiten";
   LEVELRANGE_NORTHWIND            = "Nordwind";
   LEVELRANGE_BALOR                = "Balor";
-  
+
   -- Sub-zones
   LEVELRANGE_DARNASSUS            = "Darnassus";
   LEVELRANGE_IRONFORGE            = "Eisenschmiede";
@@ -81,7 +81,7 @@ if (GetLocale() == "deDE") then
   LEVELRANGE_STORMWIND            = "Sturnwind";
   LEVELRANGE_THUNDERBLUFF         = "Donnerfels";
   LEVELRANGE_UNDERCITY            = "Unterstadt";
-  
+
   -- Turtle WoW Sub-zones
   LEVELRANGE_ALAHTHALAS           = "Alah'Thalas";
   LEVELRANGE_RUINSOFZULRASAZ      = "Ruins of Zul'rasaz";
@@ -113,7 +113,7 @@ if (GetLocale() == "deDE") then
   LEVELRANGE_ULDAMAN              = "Uldaman";
   LEVELRANGE_WAILINGCAVERNS       = "Wailing Caverns";
   LEVELRANGE_ZULFARRAK            = "Zul'Farrak";
-  
+
   -- Turtle WoW Dungeons
   LEVELRANGE_COTBLACKMORASS       = "Caverns of Time: The Black Morass";
   LEVELRANGE_CRESCENTGROVE        = "The Crescent Grove";
@@ -137,10 +137,13 @@ if (GetLocale() == "deDE") then
   -- Turtle WoW Raids
   LEVELRANGE_EMERALDSANCTUM       = "Emerald Sanctum";
   LEVELRANGE_LOWERKARAZHANHALLS   = "Lower Karazhan Halls";
+  LEVELRANGE_TOWEROFKARAZHAN      = "Turm von Karazhan";
+  LEVELRANGE_BLACKWINGLAIR        = "Pechschwingenhort";
 
   -- General Strings
   LEVELRANGE_LEVELS               = "Stufen %d - %d";
   LEVELRANGE_FLEVEL               = "Angeln mindestens: %d";
+  LEVELRANGE_SURVIVAL_MINIMUM     = "Überleben mindestens: %d";
 
   -- Message Strings
   LEVELRANGE_LOADEDPREFIX         = "LevelRange-Version "
@@ -166,7 +169,7 @@ if (GetLocale() == "deDE") then
   LEVELRANGE_INSTANCES17          = LEVELRANGE_RAGEFIRECHASM    .. " (13, 18)"
   LEVELRANGE_INSTANCES18          = LEVELRANGE_STOCKADES        .. " (24, 32)"
   LEVELRANGE_INSTANCES19          = LEVELRANGE_ZULFARRAK        .. " (44, 54)"
-  
+
   -- Help Strings
   LEVELRANGE_HELP0 = "Verwende die folgenden Befehle, um die LevelRange-Optionen zu ändern."
   LEVELRANGE_HELP1 = "/lr >> Öffnet das Optionsfenster von LevelRange."
@@ -175,21 +178,22 @@ if (GetLocale() == "deDE") then
   LEVELRANGE_HELP4 = "/lr pvp >> Schaltet die Anzeige der PvP-Diplomatie im Tooltip um."
   LEVELRANGE_HELP5 = "/lr fishing >> Schaltet die Anzeige der Mindestanforderung fürs Angeln im Tooltip um."
   LEVELRANGE_HELP6 = "Langer Befehl: /levelrange kann auch anstelle von /lr verwendet werden."
+  LEVELRANGE_HELP7 = "/lr survival >> Schaltet die Anzeige der Mindestanforderung fürs Überleben im Tooltip um."
 
-  
+
   -- Toggle Message Strings
   LEVELRANGE_ON                   = "AKTIVIERT"
   LEVELRANGE_OFF                  = "AUS"
-  
+
   LEVELRANGE_ENABLED              = "Ermöglicht."
   LEVELRANGE_DISABLED             = "Deaktiviert."
-  
+
   LEVELRANGE_TOGGLESHOW           = "LevelRange-Tooltip"
   LEVELRANGE_TOGGLEINSTANCES      = "Level Range Dungeons anzeigen"
   LEVELRANGE_TOGGLERAIDS          = "Anzeige der LevelRange-Bänder"
   LEVELRANGE_TOGGLEPVP            = "LevelRange PvP-Diplomatie anzeigen"
   LEVELRANGE_TOGGLEFISHING        = "Mindestanforderungen für das Angeln anzeigen"
-  
+
   -- Options Frame Strings
   LEVELRANGE_OPTIONS_TITLE        = "LevelRange-Optionen"
   LEVELRANGE_OPTIONS_CLOSE        = "Schließen"
@@ -199,7 +203,7 @@ if (GetLocale() == "deDE") then
       label                       = "LevelRange aktiviert",
       option                      = "showLevelRange",
       tooltip                     = "LevelRange im Tooltip anzeigen/ausblenden",
-      children                    = {2, 3, 4, 5},
+      children                    = {2, 3, 4, 5, 6},
   };
   LEVELRANGE_OPTIONS[2]           = {   -- Option 2
       label                       = "Dungeons anzeigen",
@@ -217,15 +221,21 @@ if (GetLocale() == "deDE") then
       tooltip                     = "PvP-Diplomatie im Tooltip anzeigen/ausblenden",
   };
   LEVELRANGE_OPTIONS[5]           = {   -- Option 5
-      label                       = "Erforderliches Angellevel anzeigen",
+      label                       = "Mindestanforderung fürs Angeln anzeigen",
       option                      = "showFishing",
-      tooltip                     = "Erforderliches Angellevel im Tooltip anzeigen/ausblenden",
+      tooltip                     = "Benötigte Mindestfertigkeit fürs Angeln im Tooltip anzeigen oder ausblenden",
   };
-  
+  LEVELRANGE_OPTIONS[6]           = {   -- Option 6
+      label                       = "Mindestanforderung fürs Überleben anzeigen",
+      option                      = "showSurvival",
+      tooltip                     = "Benötigte Überlebensfertigkeit zum Fällen von Bäumen anzeigen oder ausblenden",
+  };
+
   LEVELRANGE_DEFAULT_OPTS         = {
       ["showLevelRange"]          = true,
       ["showInstances"]           = true,
       ["showPvP"]                 = true,
       ["showFishing"]             = true,
+      ["showSurvival"]             = true,
   };
 end

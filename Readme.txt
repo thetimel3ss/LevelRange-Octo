@@ -9,19 +9,28 @@ Details
 ----------------------
 Title: 	        LevelRange
 Interface:      11200
-Version:        2.3.1
+Version:        2.4.0
 
 Author:         Bull3t, Tenyar97, rado-boy, blehz, rafacc87, Diginfotek, Spartelfant, Dusk-92.
 Addon Website:  https://github.com/Tenyar97/LevelRange-Turtle
 
 Current Features:
  [*] Shows zone level ranges, diplomacy, raids and instances on World Map.
+ [*] Shows minimum Fishing skill where documented and minimum Survival skill for woodcutting in 50 zones.
+ [*] Lets you toggle Fishing and Survival separately in /lr. Survival is enabled by default and saved per character.
  [*] Has two slash commands for easily reloading the User Interface.
 
 
 ----------------------
 Change Log
 ----------------------
+2.4.0 - Update
+ [*] Added the minimum Survival skill needed to cut at least one tree type in each of 50 zones.
+ [*] Added a Survival checkbox and /lr survival command. Clarified the minimum Fishing requirement label in all six languages.
+ [*] Added Tower of Karazhan to Deadwind Pass and Blackwing Lair to Burning Steppes. Timbermaw Hold now appears in both Azshara and Moonwhisper Coast.
+ [*] Removed the optional myAddOns integration.
+ [*] Includes EduanGaming's minimum Fishing data and Spanish Moonwhisper Coast fix.
+
 2.3.1 - Update (Dusk-92)
 [*] Fixed options window (/lr) not working, no longer requires the "myAddOns" addon.
 

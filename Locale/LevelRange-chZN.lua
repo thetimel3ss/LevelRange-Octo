@@ -137,10 +137,13 @@ if (GetLocale() == "zhCN") then
   -- Turtle WoW Raids
   LEVELRANGE_EMERALDSANCTUM       = "Emerald Sanctum";
   LEVELRANGE_LOWERKARAZHANHALLS   = "Lower Karazhan Halls";
+  LEVELRANGE_TOWEROFKARAZHAN      = "卡拉赞之塔";
+  LEVELRANGE_BLACKWINGLAIR        = "黑翼之巢";
 
   -- General Strings
   LEVELRANGE_LEVELS                 = "等级 %d - %d";
   LEVELRANGE_FLEVEL                 = "最低钓鱼等级：%d";
+  LEVELRANGE_SURVIVAL_MINIMUM       = "最低生存技能：%d";
 
   -- Message Strings
   LEVELRANGE_LOADEDPREFIX           = "等级范围版本 "
@@ -175,6 +178,7 @@ if (GetLocale() == "zhCN") then
   LEVELRANGE_HELP4                = "/lr pvp >> 切换提示信息中PvP外交状态的显示。"
   LEVELRANGE_HELP5                = "/lr fishing >> 切换提示信息中最低钓鱼等级的显示。"
   LEVELRANGE_HELP6                = "长命令: /levelrange 也可以代替 /lr 使用。"
+  LEVELRANGE_HELP7                = "/lr survival >> 切换提示信息中最低生存技能的显示。"
 
   -- Toggle Message Strings
   LEVELRANGE_ON                   = "已启用"
@@ -198,7 +202,7 @@ if (GetLocale() == "zhCN") then
       label                       = "启用等级范围",
       option                      = "showLevelRange",
       tooltip                     = "在提示信息中显示/隐藏等级范围",
-      children                    = {2, 3, 4, 5},
+      children                    = {2, 3, 4, 5, 6},
   };
   LEVELRANGE_OPTIONS[2]           = {   -- Option 2
       label                       = "显示地下城",
@@ -216,9 +220,14 @@ if (GetLocale() == "zhCN") then
       tooltip                     = "在提示信息中显示/隐藏PvP外交状态",
   };
   LEVELRANGE_OPTIONS[5]           = {   -- Option 5
-      label                       = "显示所需钓鱼等级",
+      label                       = "显示最低钓鱼技能要求",
       option                      = "showFishing",
-      tooltip                     = "在提示信息中显示/隐藏所需钓鱼等级",
+      tooltip                     = "在提示信息中显示或隐藏最低钓鱼技能",
+  };
+  LEVELRANGE_OPTIONS[6]           = {   -- Option 6
+      label                       = "显示最低生存技能要求",
+      option                      = "showSurvival",
+      tooltip                     = "显示或隐藏砍伐树木所需的最低生存技能",
   };
 
   LEVELRANGE_DEFAULT_OPTS         = {
@@ -226,5 +235,6 @@ if (GetLocale() == "zhCN") then
       ["showInstances"]           = true,
       ["showPvP"]                 = true,
       ["showFishing"]             = true,
+      ["showSurvival"]             = true,
   };
 end
