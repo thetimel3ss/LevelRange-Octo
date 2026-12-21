@@ -144,6 +144,10 @@ if (GetLocale() == "zhCN") then
   LEVELRANGE_LEVELS                 = "等级 %d - %d";
   LEVELRANGE_FLEVEL                 = "最低钓鱼等级：%d";
   LEVELRANGE_SURVIVAL_MINIMUM       = "最低生存技能：%d";
+  LEVELRANGE_MINING_MINIMUM       = "最低采矿技能：%d";
+  LEVELRANGE_HERBALISM_MINIMUM    = "最低草药学技能：%d";
+  LEVELRANGE_SHOW_MINING          = "显示最低采矿技能";
+  LEVELRANGE_SHOW_HERBALISM       = "显示最低草药学技能";
 
   -- Message Strings
   LEVELRANGE_LOADEDPREFIX           = "等级范围版本 "

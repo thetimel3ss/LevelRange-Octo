@@ -2,7 +2,7 @@
 
 A lightweight World Map enhancement for **World of Warcraft 1.12**, adapted and maintained for **OctoWoW**.
 
-LevelRange shows **zone level ranges, faction status, dungeons, raids, and minimum Fishing and Survival skill** on the World Map.
+LevelRange shows **zone level ranges, faction status, dungeons, raids, and minimum skill for Fishing, Survival, Mining and Herbalism** on the World Map.
 
 > This fork includes support for OctoWoW zones, dungeons and raids while preserving the original LevelRange experience.
 
@@ -33,7 +33,8 @@ Open the World Map and move your cursor over a zone to display its LevelRange in
 - Shows the minimum **Survival skill for woodcutting**. Where a
   zone has several tree types, the tooltip shows the lowest skill needed to
   cut at least one type.
-- Dedicated in-game options window.
+- Shows the minimum **Mining** and **Herbalism** skill line per zone when enough locations are recorded.
+- Open the in-game options with `/lr` and close them with **Esc** or **Close**.
 - Individual toggles for:
   - Level ranges
   - Dungeons
@@ -41,10 +42,16 @@ Open the World Map and move your cursor over a zone to display its LevelRange in
   - PvP diplomacy
   - Fishing requirements
   - Survival requirements
+  - Mining requirements
+  - Herbalism requirements
 - Support for original Vanilla zones and instances.
 - Additional OctoWoW zones, dungeons and raids.
 - FlightMap-compatible tooltip positioning.
 - Lightweight and designed specifically for the World Map.
+
+### Mining and Herbalism
+
+The tooltip shows the lowest skill required by a resource that has at least **8 distinct locations** and accounts for at least **5% of the recorded locations for its profession in that zone**. A profession line is omitted when no resource meets both thresholds. Both lines are enabled by default and can be toggled independently in `/lr`. Preferences are saved per character.
 
 ## 🐙 OctoWoW support
 
@@ -113,7 +120,12 @@ LevelRange includes localization support for:
 
 Current version:
 
-**2.4.0**
+**2.5.0**
+
+### 2.5.0
+
+- Added minimum Mining and Herbalism skill lines with a location-count filter and independent `/lr` checkboxes.
+- Added **Esc** support for closing the options window.
 
 ### 2.4.0
 

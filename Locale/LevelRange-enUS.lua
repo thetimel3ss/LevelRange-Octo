@@ -150,6 +150,10 @@ LEVELRANGE_TIMBERMAWHOLD        = "Timbermaw Hold";
 LEVELRANGE_LEVELS               = "Levels %d - %d";
 LEVELRANGE_FLEVEL               = "Minimum Fishing: %d";
 LEVELRANGE_SURVIVAL_MINIMUM     = "Minimum Survival: %d";
+LEVELRANGE_MINING_MINIMUM       = "Minimum Mining: %d";
+LEVELRANGE_HERBALISM_MINIMUM    = "Minimum Herbalism: %d";
+LEVELRANGE_SHOW_MINING          = "Show minimum Mining skill";
+LEVELRANGE_SHOW_HERBALISM       = "Show minimum Herbalism skill";
 
 -- Message Strings
 LEVELRANGE_LOADEDPREFIX         = "LevelRange version "

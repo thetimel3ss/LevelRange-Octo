@@ -144,6 +144,10 @@ if (GetLocale() == "deDE") then
   LEVELRANGE_LEVELS               = "Stufen %d - %d";
   LEVELRANGE_FLEVEL               = "Angeln mindestens: %d";
   LEVELRANGE_SURVIVAL_MINIMUM     = "Überleben mindestens: %d";
+  LEVELRANGE_MINING_MINIMUM       = "Bergbau mindestens: %d";
+  LEVELRANGE_HERBALISM_MINIMUM    = "Kräuterkunde mindestens: %d";
+  LEVELRANGE_SHOW_MINING          = "Mindestwert für Bergbau anzeigen";
+  LEVELRANGE_SHOW_HERBALISM       = "Mindestwert für Kräuterkunde anzeigen";
 
   -- Message Strings
   LEVELRANGE_LOADEDPREFIX         = "LevelRange-Version "

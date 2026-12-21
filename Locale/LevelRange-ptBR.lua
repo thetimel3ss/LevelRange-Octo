@@ -144,6 +144,10 @@ if (GetLocale() == "ptBR") then
   LEVELRANGE_LEVELS               = "Níveis %d - %d";
   LEVELRANGE_FLEVEL               = "Pesca mínima: %d";
   LEVELRANGE_SURVIVAL_MINIMUM     = "Survival mínimo: %d";
+  LEVELRANGE_MINING_MINIMUM       = "Mineração mínima: %d";
+  LEVELRANGE_HERBALISM_MINIMUM    = "Herbalismo mínimo: %d";
+  LEVELRANGE_SHOW_MINING          = "Mostrar Mineração mínima";
+  LEVELRANGE_SHOW_HERBALISM       = "Mostrar Herbalismo mínimo";
 
   -- Message Strings
   LEVELRANGE_LOADEDPREFIX         = "Versão do LevelRange "

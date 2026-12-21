@@ -15,7 +15,7 @@
 --------------------------------------------------------------------------------------------------
 
 -- Version Number
-LEVELRANGE_VERSION  = "2.4.0";
+LEVELRANGE_VERSION  = "2.5.0";
 
 -- Player Info
 playerName = UnitName("player");
@@ -156,6 +156,62 @@ LEVELRANGE_FISHING = {
     [LEVELRANGE_MOONWHISPERCOAST]   = {330},
 };
 
+-- Minimum skill by zone: {mining, herbalism}.
+-- Derived from pfQuest f5ff7f3 with the pfQuest-turtle 5b8eeee data applied.
+-- Each resource must have at least 8 unique locations and 5% of the zone
+-- locations for its profession. Skill 0 in the data is shown as learned skill 1.
+local gatheringRequirements = {
+    [LEVELRANGE_ELWYNN]                = {1, 1},
+    [LEVELRANGE_DUNMOROGH]             = {1, 1},
+    [LEVELRANGE_TIRISFAL]              = {1, 1},
+    [LEVELRANGE_LOCHMODAN]             = {1, 1},
+    [LEVELRANGE_SILVERPINE]            = {1, 1},
+    [LEVELRANGE_WESTFALL]              = {1, 1},
+    [LEVELRANGE_REDRIDGE]              = {1, 15},
+    [LEVELRANGE_DUSKWOOD]              = {1, 50},
+    [LEVELRANGE_HILLSBRAD]             = {1, 70},
+    [LEVELRANGE_WETLANDS]              = {1, 50},
+    [LEVELRANGE_ALTERAC]               = {65, 100},
+    [LEVELRANGE_ARATHI]                = {65, 115},
+    [LEVELRANGE_STRANGLETHORN]         = {65, 85},
+    [LEVELRANGE_BADLANDS]              = {125, 125},
+    [LEVELRANGE_SORROWS]               = {125, 160},
+    [LEVELRANGE_HINTERLANDS]           = {125, 160},
+    [LEVELRANGE_SEARINGGORGE]          = {125, 205},
+    [LEVELRANGE_BLASTEDLANDS]          = {175, 205},
+    [LEVELRANGE_BURNINGSTEPPE]         = {230, 230},
+    [LEVELRANGE_WESTERNPLAGUE]         = {175, 220},
+    [LEVELRANGE_EASTERNPLAGUE]         = {230, 220},
+    [LEVELRANGE_DUROTAR]               = {1, 1},
+    [LEVELRANGE_MULGORE]               = {1, 1},
+    [LEVELRANGE_DARKSHORE]             = {1, 1},
+    [LEVELRANGE_BARRENS]               = {1, 1},
+    [LEVELRANGE_STONETALON]            = {1, 50},
+    [LEVELRANGE_ASHENVALE]             = {1, 50},
+    [LEVELRANGE_1KNEEDLES]             = {1, 100},
+    [LEVELRANGE_DESOLACE]              = {125, 85},
+    [LEVELRANGE_DUSTWALLOW]            = {125, 125},
+    [LEVELRANGE_FERALAS]               = {125, 85},
+    [LEVELRANGE_TANARIS]               = {125, 205},
+    [LEVELRANGE_AZSHARA]               = {175, 210},
+    [LEVELRANGE_FELWOOD]               = {175, 220},
+    [LEVELRANGE_UNGOROCRATER]          = {175, 230},
+    [LEVELRANGE_SILITHUS]              = {245, 260},
+    [LEVELRANGE_WINTERSPRING]          = {230, 280},
+    [LEVELRANGE_TELDRASSIL]            = {nil, 1},
+    [LEVELRANGE_THALASSIANHIGHLANDS]   = {1, 1},
+    [LEVELRANGE_BLACKSTONEISLAND]      = {1, 1},
+    [LEVELRANGE_GILNEAS]               = {1, 70},
+    [LEVELRANGE_GILLIJIM]              = {245, 85},
+    [LEVELRANGE_LAPIDIS]               = {245, 85},
+    [LEVELRANGE_TELABIM]               = {245, 85},
+    [LEVELRANGE_SCARLETENCLAVE]        = {230, 230},
+    [LEVELRANGE_HYJAL]                 = {245, 250},
+    [LEVELRANGE_GRIMREACHES]           = {1, 1},
+    [LEVELRANGE_NORTHWIND]             = {125, 125},
+    [LEVELRANGE_BALOR]                 = {125, 85},
+};
+
 -- Lowest Survival skill among the tree types recorded in each zone.
 -- Wood and Seeds Gather data: https://octowow.st/git/stealthzi/WoodAndSeedsGather
 local woodcuttingRequirements = {
@@ -289,6 +345,13 @@ LEVELRANGE_COLORS = {
 };
 
 -- Options
+LEVELRANGE_OPTIONS[7] = {label = LEVELRANGE_SHOW_MINING, option = "showMining"};
+LEVELRANGE_OPTIONS[8] = {label = LEVELRANGE_SHOW_HERBALISM, option = "showHerbalism"};
+table.insert(LEVELRANGE_OPTIONS[1].children, 7);
+table.insert(LEVELRANGE_OPTIONS[1].children, 8);
+LEVELRANGE_DEFAULT_OPTS.showMining = true;
+LEVELRANGE_DEFAULT_OPTS.showHerbalism = true;
+
 LevelRange = {
     ["Opts"] = LEVELRANGE_DEFAULT_OPTS,
 };
@@ -370,6 +433,18 @@ local function lUpdateTooltip(zoneName)
     local survival = woodcuttingRequirements[zoneName];
     if survival and LevelRangeSettings[LEVELRANGE_REALMPLAYERNAME].showSurvival then
         LevelRangeTooltip:AddLine(string.format(LEVELRANGE_SURVIVAL_MINIMUM, survival), levelscol.r, levelscol.g, levelscol.b);
+    end
+
+    local gathering = gatheringRequirements[zoneName];
+    if gathering then
+        local settings = LevelRangeSettings[LEVELRANGE_REALMPLAYERNAME];
+        local mining, herbalism = gathering[1], gathering[2];
+        if mining and settings.showMining then
+            LevelRangeTooltip:AddLine(string.format(LEVELRANGE_MINING_MINIMUM, mining), levelscol.r, levelscol.g, levelscol.b);
+        end
+        if herbalism and settings.showHerbalism then
+            LevelRangeTooltip:AddLine(string.format(LEVELRANGE_HERBALISM_MINIMUM, herbalism), levelscol.r, levelscol.g, levelscol.b);
+        end
     end
 
     -- Show diplomacy if known and if wanted
@@ -712,6 +787,8 @@ function LevelRangeOptionsCheckButton_OnClick()
         toggleFishing();
     elseif (this.option == "showSurvival") then
         setSurvivalShown(checked);
+    elseif (this.option == "showMining" or this.option == "showHerbalism") then
+        LevelRangeSettings[LEVELRANGE_REALMPLAYERNAME][this.option] = checked;
     end
 
     LevelRange.Opts[this.option] = checked;
@@ -811,6 +888,13 @@ function LevelRange_Initialize()
         LevelRangeSettings[LEVELRANGE_REALMPLAYERNAME].showSurvival = DEFAULT_LEVELRANGE_SHOWSURVIVAL;
     end
 
+    local settings = LevelRangeSettings[LEVELRANGE_REALMPLAYERNAME];
+    if settings.showMining == nil then
+        settings.showMining = true;
+    end
+    if settings.showHerbalism == nil then
+        settings.showHerbalism = true;
+    end
 end
 
 function LevelRange_OnEvent(event)
