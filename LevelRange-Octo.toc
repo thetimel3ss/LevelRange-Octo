@@ -9,7 +9,6 @@
 ## Notes-zhCN: 在世界地图上显示区域等级、地下城、团队副本以及钓鱼、生存、采矿和草药学的最低技能要求。
 ## Notes-ruRU: Показывает на карте мира уровни зон, подземелья, рейды и минимальные требования к навыкам рыбалки, выживания, горного дела и травничества.
 ## Notes-frFR: Affiche les niveaux des zones, les donjons, les raids et les compétences minimales de pêche, de survie, de minage et d’herboristerie sur la carte du monde.
-## URL: https://github.com/Dusk-92/LevelRange-Octo
 ## SavedVariables: LevelRangeSettings
 Locale\LevelRange-enUS.lua
 Locale\LevelRange-esES.lua

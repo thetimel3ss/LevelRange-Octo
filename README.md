@@ -1,10 +1,10 @@
 # 🗺️ LevelRange — OctoWoW
 
-A lightweight World Map enhancement for **World of Warcraft 1.12**, adapted and maintained for **OctoWoW**.
+A lightweight World Map enhancement for **World of Warcraft 1.12**.
 
 LevelRange shows **zone level ranges, faction status, dungeons, raids, and minimum skill for Fishing, Survival, Mining and Herbalism** on the World Map.
 
-> This fork includes support for OctoWoW zones, dungeons and raids while preserving the original LevelRange experience.
+> This fork includes support for custom zones, dungeons and raids while preserving the original LevelRange experience.
 
 ## 📦 Installation
 
@@ -53,9 +53,9 @@ Open the World Map and move your cursor over a zone to display its LevelRange in
 
 The tooltip shows the lowest skill required by a resource that has at least **8 distinct locations** and accounts for at least **5% of the recorded locations for its profession in that zone**. A profession line is omitted when no resource meets both thresholds. Both lines are enabled by default and can be toggled independently in `/lr`. Preferences are saved per character.
 
-## 🐙 OctoWoW support
+## 🐙 Custom zones support
 
-The addon includes additional content for the OctoWoW environment, including zones such as:
+The addon includes additional content for:
 
 - Thalassian Highlands
 - Blackstone Island
@@ -70,7 +70,7 @@ The addon includes additional content for the OctoWoW environment, including zon
 - Balor
 - Moonwhisper Coast
 
-It also includes custom OctoWoW dungeons and raids such as:
+It also includes custom dungeons and raids such as:
 
 - The Crescent Grove
 - Gilneas City
@@ -113,7 +113,6 @@ LevelRange includes localization support for:
 
 - World of Warcraft 1.12
 - Interface version `11200`
-- OctoWoW
 - FlightMap-compatible
 
 ## 📜 Version
@@ -165,13 +164,6 @@ from use.
 
 Compatibility with **World of Warcraft**, **Turtle WoW**, **OctoWoW** or
 **FlightMap** does not imply affiliation, endorsement or sponsorship.
-
-For details, see:
-
-- [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
-- [PROJECT_IDENTITY.md](PROJECT_IDENTITY.md)
-- [Docs/CODE_PROVENANCE.md](Docs/CODE_PROVENANCE.md)
-- [LICENSES/](LICENSES/)
 
 ## 🙏 Credits
 
