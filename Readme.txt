@@ -9,9 +9,9 @@ Details
 ----------------------
 Title: 	        LevelRange
 Interface:      11200
-Version:        2.5.0
+Version:        2.5.1
 
-Author:         Bull3t, Tenyar97, rado-boy, blehz, rafacc87, Diginfotek, Spartelfant, Dusk-92.
+Author:         Bull3t, Tenyar97, rado-boy, blehz, rafacc87, Diginfotek, Spartelfant, Dusk-92, EduanGaming, Timeless
 Addon Website:  https://github.com/Tenyar97/LevelRange-Turtle
 
 Current Features:
@@ -19,12 +19,17 @@ Current Features:
  [*] Shows minimum Fishing skill where documented and minimum Survival skill for woodcutting in 50 zones.
  [*] Shows minimum Mining and Herbalism skill where enough resource locations are recorded.
  [*] Lets you toggle Fishing, Survival, Mining and Herbalism separately in /lr. Close the options with Esc or the Close button.
+ [*] Use /lr mining and /lr herbs to toggle the corresponding minimum skill lines directly.
  [*] Has two slash commands for easily reloading the User Interface.
 
 
 ----------------------
 Change Log
 ----------------------
+2.5.1 - Update
+ [*] Added /lr mining and /lr herbs. Both commands appear in /lr help and use the same per-character settings as the options window.
+ [*] Updated contributor credits in README.md.
+
 2.5.0 - Update
  [*] Added minimum Mining and Herbalism skill lines for 49 zones with a location-count filter and separate /lr checkboxes.
  [*] Added Esc support for closing the options window.

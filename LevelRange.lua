@@ -15,7 +15,7 @@
 --------------------------------------------------------------------------------------------------
 
 -- Version Number
-LEVELRANGE_VERSION  = "2.5.0";
+LEVELRANGE_VERSION  = "2.5.1";
 
 -- Player Info
 playerName = UnitName("player");
@@ -563,15 +563,20 @@ function LevelRange_GetCmd(msg)
     end
 end
 
-local function setSurvivalShown(shown)
-    LevelRangeSettings[LEVELRANGE_REALMPLAYERNAME].showSurvival = shown;
-    LevelRange.Opts.showSurvival = shown;
-    getglobal("LevelRangeOptionsFrameOpt6"):SetChecked(shown);
+local function setProfessionShown(optionID, shown)
+    local option = LEVELRANGE_OPTIONS[optionID];
+    local settings = LevelRangeSettings[LEVELRANGE_REALMPLAYERNAME];
+    if shown == nil then
+        shown = not settings[option.option];
+    end
+    settings[option.option] = shown;
+    LevelRange.Opts[option.option] = shown;
+    getglobal("LevelRangeOptionsFrameOpt" .. optionID):SetChecked(shown);
     lLR_CurrentArea = nil;
 
     local status = shown and LEVELRANGE_ON or LEVELRANGE_OFF;
     local color = shown and LEVELRANGE_COLORS.ON or LEVELRANGE_COLORS.OFF;
-    printOPTION(LEVELRANGE_OPTIONS[6].label, status, color.r, color.g, color.b);
+    printOPTION(option.label, status, color.r, color.g, color.b);
 end
 
 -- Handler
@@ -596,7 +601,13 @@ function LevelRange_SlashHandler(msg)
         toggleFishing();
 
     elseif (Cmd == "survival") then
-        setSurvivalShown(not LevelRangeSettings[LEVELRANGE_REALMPLAYERNAME].showSurvival);
+        setProfessionShown(6);
+
+    elseif (Cmd == "mining") then
+        setProfessionShown(7);
+
+    elseif (Cmd == "herbs") then
+        setProfessionShown(8);
 
     elseif (Cmd == "") then
         if (LevelRangeOptionsFrame:IsVisible()) then
@@ -623,6 +634,8 @@ function showHelp()
     printHELPMSG(LEVELRANGE_HELP4);
     printHELPMSG(LEVELRANGE_HELP5);
     printHELPMSG(LEVELRANGE_HELP7);
+    printHELPMSG("/lr mining >> " .. LEVELRANGE_SHOW_MINING);
+    printHELPMSG("/lr herbs >> " .. LEVELRANGE_SHOW_HERBALISM);
 end
 
 
@@ -786,7 +799,7 @@ function LevelRangeOptionsCheckButton_OnClick()
     elseif (this.option == "showFishing") then
         toggleFishing();
     elseif (this.option == "showSurvival") then
-        setSurvivalShown(checked);
+        setProfessionShown(6, checked);
     elseif (this.option == "showMining" or this.option == "showHerbalism") then
         LevelRangeSettings[LEVELRANGE_REALMPLAYERNAME][this.option] = checked;
     end

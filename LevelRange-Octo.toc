@@ -1,6 +1,6 @@
 ## Interface: 11200
 ## Title: LevelRange [|cffa050ffOcto|r]
-## Version: 2.5.0
+## Version: 2.5.1
 ## Author: Bull3t, Tenyar97, rado-boy, blehz, rafacc87, Diginfotek, Spartelfant.
 ## Notes: Shows zone levels, dungeons, raids, and minimum Fishing, Survival, Mining, and Herbalism skill on the World Map.
 ## Notes-esES: Muestra los niveles de zona, las mazmorras, las bandas y los requisitos mínimos de Pesca, Supervivencia, Minería y Herboristería en el mapa mundial.

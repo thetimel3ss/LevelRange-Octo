@@ -97,6 +97,8 @@ It also includes custom dungeons and raids such as:
 | `/lr instances` | Toggle dungeon information |
 | `/lr fishing` | Toggle fishing skill requirements |
 | `/lr survival` | Toggle the minimum Survival skill for woodcutting |
+| `/lr mining` | Toggle the minimum Mining skill |
+| `/lr herbs` | Toggle the minimum Herbalism skill |
 
 ## 🌍 Localization
 
@@ -119,7 +121,12 @@ LevelRange includes localization support for:
 
 Current version:
 
-**2.5.0**
+**2.5.1**
+
+### 2.5.1
+
+- Added `/lr mining` and `/lr herbs` to toggle the corresponding minimum skill lines. Both commands appear in `/lr help` and use the same per-character settings as the options window.
+- Updated contributor credits.
 
 ### 2.5.0
 
@@ -177,9 +184,8 @@ Additional development and maintenance by:
 - rafacc87
 - Diginfotek
 - Spartelfant
+- Dusk-92
 - EduanGaming
 - Timeless
-
-OctoWoW adaptation and maintenance by **Dusk-92**.
 
 Thanks to **Dhask** for allowing the use of FlightMap-related compatibility work.
