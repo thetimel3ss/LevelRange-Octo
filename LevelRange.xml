@@ -170,6 +170,17 @@
         </Anchors>
       </CheckButton>
 
+      <CheckButton name="$parentOpt6"
+                   inherits="LevelRangeOptionsCheckButtonTemplate">
+        <Anchors>
+          <Anchor point="TOPLEFT">
+            <Offset>
+              <AbsDimension x="45" y="-175"/>
+            </Offset>
+          </Anchor>
+        </Anchors>
+      </CheckButton>
+
       <Button name="LevelRangeOptionsFrameClose"
               inherits="OptionsButtonTemplate" text="Close">
         <Anchors>
