@@ -119,10 +119,6 @@ LevelRange includes localization support for:
 
 ## 📜 Version
 
-Current version:
-
-**2.5.1**
-
 ### 2.5.1
 
 - Added `/lr mining` and `/lr herbs` to toggle the corresponding minimum skill lines. Both commands appear in `/lr help` and use the same per-character settings as the options window.
@@ -168,9 +164,6 @@ The original LevelRange source by **Philip Hughes (Bull3t)** contains an
 explicit license granting unlimited permission to use, reproduce and copy the
 work, subject to accepting responsibility and liability for damage arising
 from use.
-
-Compatibility with **World of Warcraft**, **Turtle WoW**, **OctoWoW** or
-**FlightMap** does not imply affiliation, endorsement or sponsorship.
 
 ## 🙏 Credits
 
